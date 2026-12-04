@@ -3,177 +3,276 @@
   "type": "device",
   "name": "Lunch Money",
   "description": {
-    "en": "Budget Lunch Money",
-    "fr": "Intégration Lunch Money pour Gladys Assistant.",
-    "de": "Lunch Money-Integration für Gladys Assistant.",
-    "es": "Integración de Lunch Money para Gladys Assistant."
+    "en": "Track your Lunch Money budget, balances and alerts",
+    "fr": "Suivez votre budget, vos soldes et alertes Lunch Money",
+    "de": "Lunch Money: Budget, Kontostände und Warnungen im Blick",
+    "es": "Controle su presupuesto, saldos y alertas de Lunch Money"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-lunch-money:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-lunch-money/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an API key (access token) in Lunch Money, under Settings > Developers, and paste it below. Data is read only.",
+        "fr": "Créez une clé d'API (jeton d'accès) dans Lunch Money, sous Settings > Developers, puis collez-la ci-dessous. Les données sont lues en lecture seule.",
+        "de": "Erstellen Sie in Lunch Money unter Settings > Developers einen API-Schlüssel (Zugriffstoken) und fügen Sie ihn unten ein. Die Daten werden nur gelesen.",
+        "es": "Cree una clave de API (token de acceso) en Lunch Money, en Settings > Developers, y péguela abajo. Los datos son de solo lectura."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://my.lunchmoney.app/developers",
+          "label": {
+            "en": "Lunch Money developer settings",
+            "fr": "Réglages développeur Lunch Money",
+            "de": "Lunch-Money-Entwicklereinstellungen",
+            "es": "Ajustes de desarrollador de Lunch Money"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Lunch Money access token.",
+        "fr": "Jeton d'accès Lunch Money.",
+        "de": "Lunch-Money-Zugriffstoken.",
+        "es": "Token de acceso de Lunch Money."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "Paste your access token",
+        "fr": "Collez votre jeton d'accès",
+        "de": "Zugriffstoken einfügen",
+        "es": "Pegue su token de acceso"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Lunch Money is read, in seconds (5 minutes minimum).",
+        "fr": "Fréquence de lecture de Lunch Money, en secondes (5 minutes minimum).",
+        "de": "Wie oft Lunch Money gelesen wird, in Sekunden (mindestens 5 Minuten).",
+        "es": "Frecuencia de lectura de Lunch Money, en segundos (mínimo 5 minutos)."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
+      "default": 900,
+      "min": 300,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "budget_exceeded",
+      "label": {
+        "en": "Budget exceeded",
+        "fr": "Budget dépassé",
+        "de": "Budget überschritten",
+        "es": "Presupuesto superado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A category went over its budget for the month.",
+        "fr": "Une catégorie a dépassé son budget du mois.",
+        "de": "Eine Kategorie hat ihr Monatsbudget überschritten.",
+        "es": "Una categoría superó su presupuesto del mes."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "category",
+          "type": "string",
+          "label": {
+            "en": "Category (optional)",
+            "fr": "Catégorie (facultatif)",
+            "de": "Kategorie (optional)",
+            "es": "Categoría (opcional)"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "category",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Category",
+            "fr": "Catégorie",
+            "de": "Kategorie",
+            "es": "Categoría"
+          }
+        },
+        {
+          "key": "budgeted",
+          "type": "number",
+          "label": {
+            "en": "Budgeted",
+            "fr": "Budgété",
+            "de": "Budgetiert",
+            "es": "Presupuestado"
+          }
+        },
+        {
+          "key": "spent",
+          "type": "number",
+          "label": {
+            "en": "Spent",
+            "fr": "Dépensé",
+            "de": "Ausgegeben",
+            "es": "Gastado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "new_uncleared_transactions",
+      "label": {
+        "en": "New transactions to review",
+        "fr": "Nouvelles transactions à vérifier",
+        "de": "Neue zu prüfende Transaktionen",
+        "es": "Nuevas transacciones por revisar"
+      },
+      "description": {
+        "en": "More transactions are waiting for a review in Lunch Money.",
+        "fr": "Davantage de transactions attendent une vérification dans Lunch Money.",
+        "de": "Mehr Transaktionen warten in Lunch Money auf Prüfung.",
+        "es": "Más transacciones esperan revisión en Lunch Money."
+      },
+      "variables": [
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Transactions to review",
+            "fr": "Transactions à vérifier",
+            "de": "Zu prüfende Transaktionen",
+            "es": "Transacciones por revisar"
+          }
+        },
+        {
+          "key": "new_count",
+          "type": "number",
+          "label": {
+            "en": "New since last check",
+            "fr": "Nouvelles depuis le dernier contrôle",
+            "de": "Neu seit der letzten Prüfung",
+            "es": "Nuevas desde la última comprobación"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_budget",
+      "label": {
+        "en": "Refresh the budget",
+        "fr": "Actualiser le budget",
+        "de": "Budget aktualisieren",
+        "es": "Actualizar el presupuesto"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Lunch Money now and return the month's figures.",
+        "fr": "Lit Lunch Money maintenant et renvoie les chiffres du mois.",
+        "de": "Liest Lunch Money jetzt und liefert die Zahlen des Monats.",
+        "es": "Lee Lunch Money ahora y devuelve las cifras del mes."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "remaining",
+          "type": "number",
+          "label": {
+            "en": "Remaining",
+            "fr": "Reste",
+            "de": "Verbleibend",
+            "es": "Restante"
+          }
+        },
+        {
+          "key": "spent",
+          "type": "number",
+          "label": {
+            "en": "Spent",
+            "fr": "Dépensé",
+            "de": "Ausgegeben",
+            "es": "Gastado"
+          }
+        },
+        {
+          "key": "over_budget_count",
+          "type": "number",
+          "label": {
+            "en": "Categories over budget",
+            "fr": "Catégories hors budget",
+            "de": "Kategorien über Budget",
+            "es": "Categorías sobre presupuesto"
+          }
+        },
+        {
+          "key": "uncleared_count",
+          "type": "number",
+          "label": {
+            "en": "Transactions to review",
+            "fr": "Transactions à vérifier",
+            "de": "Zu prüfende Transaktionen",
+            "es": "Transacciones por revisar"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "budget_overview",
+      "label": {
+        "en": "Budget overview",
+        "fr": "Aperçu du budget",
+        "de": "Budgetübersicht",
+        "es": "Resumen del presupuesto"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Remaining budget, net balance and items to review.",
+        "fr": "Budget restant, solde net et éléments à vérifier.",
+        "de": "Restbudget, Nettosaldo und zu prüfende Elemente.",
+        "es": "Presupuesto restante, saldo neto y elementos por revisar."
+      },
+      "icon": "wallet",
+      "action_timeout_seconds": 30
     }
   ]
 }
