@@ -13,5 +13,18 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Lunch Money integration, created from the Gladys JavaScript template.
+- Budget device: budgeted, spent and remaining amounts of the month, and net balance of the accounts, read from the Lunch Money cloud API.
+- Scene triggers `budget_exceeded` and `new_uncleared_transactions`, scene action `refresh_budget`, and the `budget_overview` dashboard widget.
+- `test_connection` configuration action, and an API key field.
+- Descriptions and texts in English, French, German and Spanish; documentation in the four languages; cover image.
+
+### Changed
+
+- The integration only uses the `cloud` transport.
+- Checked `@gladysassistant/integration-sdk`: `0.16.1` is already the latest version.
+
+### Removed
+
+- The template demo devices, weather provider and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-lunch-money/commits/main
